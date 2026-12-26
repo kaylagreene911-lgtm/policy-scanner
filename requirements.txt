@@ -1,5 +1,5 @@
 streamlit
 requests 
-beautifulsoup4gig
+beautifulsoup4
 google-genai
 python-dotenv
