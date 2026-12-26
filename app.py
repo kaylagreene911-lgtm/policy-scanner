@@ -10,6 +10,11 @@ from google import genai
 
 load_dotenv()
 api_key = os.getenv("GEMINI_API_KEY")
+if not api_key:
+    try:
+        api_key = st.secrets.get("GEMINI_API_KEY")
+    except Exception:
+        api_key = None
 
 # --- DATABASE / CACHE SETUP ---
 def init_db():
@@ -109,5 +114,3 @@ if st.button("Scan for Red Flags", type="primary"):
                         st.markdown(response.text)
                     except Exception as e:
                         st.error(f"AI Scan failed: {e}")
-load_dotenv()
-api_key = os.getenv("GEMINI_API_KEY") or st.secrets.get("GEMINI_API_KEY")
