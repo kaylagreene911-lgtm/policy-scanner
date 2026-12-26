@@ -109,3 +109,5 @@ if st.button("Scan for Red Flags", type="primary"):
                         st.markdown(response.text)
                     except Exception as e:
                         st.error(f"AI Scan failed: {e}")
+load_dotenv()
+api_key = os.getenv("GEMINI_API_KEY") or st.secrets.get("GEMINI_API_KEY")
