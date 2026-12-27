@@ -15,13 +15,13 @@ Most people click "I Agree" without reading pages of dense legal text. This app 
 ## How Caching Works (SHA-256 + SQLite)
 Instead of sending every repeat request to the LLM, `app.py` fingerprints the first **40,000 characters** of the policy text using SHA-256 (`hashlib.sha256`) and checks a local SQLite database (`scans.db`, table `scan_cache`):
 
-- **Cache miss:** Calls `gemini-2.5-flash` via `google-genai`, saves the generated report keyed by `doc_hash`, and displays the measured runtime.
+- **Cache miss:** Calls `gemini-3.5-flash-lite` via `google-genai`, saves the generated report keyed by `doc_hash`, and displays the measured runtime.
 - **Cache hit:** Loads the saved report directly from SQLite with **0 API tokens used** and displays the measured lookup time in seconds.
 
 ## Tech Stack
 - **Language:** Python 3.x
 - **Frontend & Deployment:** Streamlit, Streamlit Community Cloud
-- **AI Model:** Google Gemini API (`gemini-2.5-flash`) via `google-genai`
+- **AI Model:** Google Gemini API (`gemini-3.5-flash-lite`) via `google-genai`
 - **Web Scraping:** `requests`, `beautifulsoup4` (`html.parser`)
 - **Caching & Storage:** `sqlite3`, `hashlib` (SHA-256)
 - **Configuration:** `python-dotenv` (`.env`)
